@@ -1,0 +1,157 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+# Namespaces first
+- namespaces/namespaces.yaml
+
+# Ingress
+- ingress/ingress.yaml
+
+# Data layer
+- data/postgres/statefulset.yaml
+- data/postgres/service.yaml
+- data/postgres/configmap.yaml
+- data/postgres/secret.yaml
+- data/postgres/networkpolicy.yaml
+
+- data/redis/statefulset.yaml
+- data/redis/service.yaml
+- data/redis/configmap.yaml
+- data/redis/secret.yaml
+- data/redis/networkpolicy.yaml
+
+- data/kafka/statefulset.yaml
+- data/kafka/service.yaml
+- data/kafka/configmap.yaml
+- data/kafka/networkpolicy.yaml
+
+- data/qdrant/statefulset.yaml
+- data/qdrant/service.yaml
+- data/qdrant/secret.yaml
+- data/qdrant/networkpolicy.yaml
+
+- data/minio/statefulset.yaml
+- data/minio/service.yaml
+- data/minio/secret.yaml
+- data/minio/configmap.yaml
+- data/minio/networkpolicy.yaml
+
+# App layer
+- app/frontend/deployment.yaml
+- app/frontend/service.yaml
+- app/frontend/hpa.yaml
+- app/frontend/configmap.yaml
+- app/frontend/networkpolicy.yaml
+
+- app/api-gateway/deployment.yaml
+- app/api-gateway/service.yaml
+- app/api-gateway/hpa.yaml
+- app/api-gateway/configmap.yaml
+- app/api-gateway/secret.yaml
+- app/api-gateway/networkpolicy.yaml
+
+- app/auth-service/deployment.yaml
+- app/auth-service/service.yaml
+- app/auth-service/hpa.yaml
+- app/auth-service/configmap.yaml
+- app/auth-service/secret.yaml
+- app/auth-service/networkpolicy.yaml
+
+- app/users-service/deployment.yaml
+- app/users-service/service.yaml
+- app/users-service/hpa.yaml
+- app/users-service/configmap.yaml
+- app/users-service/secret.yaml
+- app/users-service/networkpolicy.yaml
+
+- app/admins-service/deployment.yaml
+- app/admins-service/service.yaml
+- app/admins-service/hpa.yaml
+- app/admins-service/configmap.yaml
+- app/admins-service/secret.yaml
+- app/admins-service/networkpolicy.yaml
+
+- app/courses-service/deployment.yaml
+- app/courses-service/service.yaml
+- app/courses-service/hpa.yaml
+- app/courses-service/configmap.yaml
+- app/courses-service/secret.yaml
+- app/courses-service/networkpolicy.yaml
+
+- app/lectures-service/deployment.yaml
+- app/lectures-service/service.yaml
+- app/lectures-service/hpa.yaml
+- app/lectures-service/configmap.yaml
+- app/lectures-service/secret.yaml
+- app/lectures-service/networkpolicy.yaml
+
+- app/enrollments-service/deployment.yaml
+- app/enrollments-service/service.yaml
+- app/enrollments-service/hpa.yaml
+- app/enrollments-service/configmap.yaml
+- app/enrollments-service/secret.yaml
+- app/enrollments-service/networkpolicy.yaml
+
+- app/exams-service/deployment.yaml
+- app/exams-service/service.yaml
+- app/exams-service/hpa.yaml
+- app/exams-service/configmap.yaml
+- app/exams-service/secret.yaml
+- app/exams-service/networkpolicy.yaml
+
+- app/payments-service/deployment.yaml
+- app/payments-service/service.yaml
+- app/payments-service/hpa.yaml
+- app/payments-service/configmap.yaml
+- app/payments-service/secret.yaml
+- app/payments-service/networkpolicy.yaml
+
+- app/chats-service/deployment.yaml
+- app/chats-service/service.yaml
+- app/chats-service/hpa.yaml
+- app/chats-service/configmap.yaml
+- app/chats-service/secret.yaml
+- app/chats-service/networkpolicy.yaml
+
+- app/audits-service/deployment.yaml
+- app/audits-service/service.yaml
+- app/audits-service/hpa.yaml
+- app/audits-service/configmap.yaml
+- app/audits-service/secret.yaml
+- app/audits-service/networkpolicy.yaml
+
+# AI layer
+- ai/ocr-service/deployment.yaml
+- ai/ocr-service/service.yaml
+- ai/ocr-service/hpa.yaml
+- ai/ocr-service/configmap.yaml
+- ai/ocr-service/secret.yaml
+- ai/ocr-service/networkpolicy.yaml
+
+- ai/rag-service/deployment.yaml
+- ai/rag-service/service.yaml
+- ai/rag-service/hpa.yaml
+- ai/rag-service/configmap.yaml
+- ai/rag-service/secret.yaml
+- ai/rag-service/networkpolicy.yaml
+
+- ai/plagiarism-service/deployment.yaml
+- ai/plagiarism-service/service.yaml
+- ai/plagiarism-service/hpa.yaml
+- ai/plagiarism-service/configmap.yaml
+- ai/plagiarism-service/secret.yaml
+- ai/plagiarism-service/networkpolicy.yaml
+
+- ai/proctoring-service/deployment.yaml
+- ai/proctoring-service/service.yaml
+- ai/proctoring-service/hpa.yaml
+- ai/proctoring-service/configmap.yaml
+- ai/proctoring-service/secret.yaml
+- ai/proctoring-service/networkpolicy.yaml
+
+# Monitoring
+- monitoring/prometheus.yaml
+- monitoring/grafana.yaml
+- monitoring/loki.yaml
+- monitoring/tempo.yaml

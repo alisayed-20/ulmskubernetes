@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: minio-buckets-config
+  namespace: data
+data:
+  create-buckets.sh: |
+    #!/bin/bash
+    # Create MinIO buckets for ULMS
+    mc alias set myminio http://minio.data.svc.cluster.local:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD
+
+    mc mb --ignore-existing myminio/ulms-lectures
+    mc mb --ignore-existing myminio/ulms-assignments
+    mc mb --ignore-existing myminio/ulms-avatars
+    mc mb --ignore-existing myminio/ulms-documents
+    mc mb --ignore-existing myminio/ulms-exam-files
+    mc mb --ignore-existing myminio/ulms-ocr-results
+    mc mb --ignore-existing myminio/ulms-proctoring-videos
+    mc mb --ignore-existing myminio/ulms-chat-attachments
+    mc mb --ignore-existing myminio/ulms-thumbnails
+
+    # Set bucket policies
+    mc anonymous set download myminio/ulms-thumbnails
+    mc anonymous set download myminio/ulms-avatars
+
+    echo "All buckets created!"

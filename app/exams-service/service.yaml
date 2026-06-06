@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: exams-service
+  namespace: app
+  labels:
+    app: exams-service
+spec:
+  selector:
+    app: exams-service
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP

@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kafka-netpol
+  namespace: data
+spec:
+  podSelector:
+    matchLabels:
+      app: kafka
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: app
+    - namespaceSelector:
+        matchLabels:
+          name: ai
+    - podSelector:
+        matchLabels:
+          app: kafka
+  ports:
+  - port: 9092
+    protocol: TCP
+  - port: 9093
+    protocol: TCP

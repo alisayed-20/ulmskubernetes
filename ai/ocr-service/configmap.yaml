@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ocr-service-config
+  namespace: ai
+data:
+  APP_ENV: "production"
+  APP_PORT: "8080"
+  LOG_LEVEL: "info"
+  DB_HOST: "postgres.data.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "ulms_ocr_service"
+  REDIS_HOST: "redis.data.svc.cluster.local"
+  REDIS_PORT: "6379"
+  KAFKA_BROKERS: "kafka.data.svc.cluster.local:9092"
+  MINIO_ENDPOINT: "minio.data.svc.cluster.local:9000"
+  QDRANT_HOST: "qdrant.data.svc.cluster.local"
+  QDRANT_PORT: "6333"

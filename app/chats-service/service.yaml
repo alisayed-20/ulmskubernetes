@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chats-service
+  namespace: app
+  labels:
+    app: chats-service
+spec:
+  selector:
+    app: chats-service
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP

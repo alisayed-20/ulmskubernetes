@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: minio-netpol
+  namespace: data
+spec:
+  podSelector:
+    matchLabels:
+      app: minio
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: app
+    - namespaceSelector:
+        matchLabels:
+          name: ai
+    - podSelector:
+        matchLabels:
+          app: minio
+  ports:
+  - port: 9000
+    protocol: TCP
+  - port: 9001
+    protocol: TCP

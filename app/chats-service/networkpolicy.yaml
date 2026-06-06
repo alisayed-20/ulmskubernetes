@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: chats-service-netpol
+  namespace: app
+spec:
+  podSelector:
+    matchLabels:
+      app: chats-service
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: app
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-ns
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: data
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: app
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP

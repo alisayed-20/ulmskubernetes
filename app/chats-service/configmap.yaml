@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chats-service-config
+  namespace: app
+data:
+  APP_ENV: "production"
+  APP_PORT: "8080"
+  LOG_LEVEL: "info"
+  DB_HOST: "postgres.data.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "ulms_chats_service"
+  REDIS_HOST: "redis.data.svc.cluster.local"
+  REDIS_PORT: "6379"
+  KAFKA_BROKERS: "kafka.data.svc.cluster.local:9092"
+  MINIO_ENDPOINT: "minio.data.svc.cluster.local:9000"
+  QDRANT_HOST: "qdrant.data.svc.cluster.local"
+  QDRANT_PORT: "6333"
+  AUTH_SERVICE_URL: "http://auth-service.app.svc.cluster.local"
+  USERS_SERVICE_URL: "http://users-service.app.svc.cluster.local"
+  COURSES_SERVICE_URL: "http://courses-service.app.svc.cluster.local"
+  PAYMENTS_SERVICE_URL: "http://payments-service.app.svc.cluster.local"
+  OCR_SERVICE_URL: "http://ocr-service.ai.svc.cluster.local"
+  RAG_SERVICE_URL: "http://rag-service.ai.svc.cluster.local"
+  PLAGIARISM_SERVICE_URL: "http://plagiarism-service.ai.svc.cluster.local"
+  PROCTORING_SERVICE_URL: "http://proctoring-service.ai.svc.cluster.local"

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: app
+data:
+  API_BASE_URL: "https://api.ulms.example.com"
+  APP_ENV: "production"

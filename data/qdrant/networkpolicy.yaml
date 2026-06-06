@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: qdrant-netpol
+  namespace: data
+spec:
+  podSelector:
+    matchLabels:
+      app: qdrant
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ai
+    - namespaceSelector:
+        matchLabels:
+          name: app
+  ports:
+  - port: 6333
+    protocol: TCP
+  - port: 6334
+    protocol: TCP

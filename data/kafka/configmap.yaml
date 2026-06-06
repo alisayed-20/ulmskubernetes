@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kafka-topics-config
+  namespace: data
+data:
+  topics.sh: |
+    #!/bin/bash
+    # Create Kafka topics for ULMS
+    BOOTSTRAP=kafka.data.svc.cluster.local:9092
+
+    create_topic() {
+      kafka-topics.sh --create --if-not-exists \
+        --bootstrap-server $BOOTSTRAP \
+        --topic $1 \
+        --partitions $2 \
+        --replication-factor 3
+    }
+
+    create_topic "course.created"        3
+    create_topic "course.updated"        3
+    create_topic "student.enrolled"      6
+    create_topic "student.unenrolled"    3
+    create_topic "exam.created"          3
+    create_topic "exam.submitted"        6
+    create_topic "exam.graded"           3
+    create_topic "payment.completed"     6
+    create_topic "payment.failed"        3
+    create_topic "lecture.uploaded"      3
+    create_topic "lecture.processed"     3
+    create_topic "chat.message"          6
+    create_topic "audit.event"           3
+    create_topic "ocr.request"           3
+    create_topic "ocr.result"            3
+    create_topic "rag.query"             3
+    create_topic "plagiarism.check"      3
+    create_topic "plagiarism.result"     3
+    create_topic "proctoring.alert"      6
+    create_topic "notification.send"     6
+
+    echo "All topics created!"
